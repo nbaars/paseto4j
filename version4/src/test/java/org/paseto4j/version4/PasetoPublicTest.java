@@ -23,6 +23,7 @@ import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.paseto4j.commons.PasetoException;
 import org.paseto4j.commons.Purpose;
 import org.paseto4j.commons.TestVectors;
 
@@ -91,7 +92,7 @@ public class PasetoPublicTest {
 
     if (expectFail) {
       assertThrows(
-          Exception.class,
+          PasetoException.class,
           () -> PasetoPublic.parse(publicKey, expectedToken, footer, implicitAssertion));
     } else {
       assertEquals(

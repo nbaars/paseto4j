@@ -78,14 +78,10 @@ class PasetoLocalTest {
       String encryptedToken) {
     if (expectFail) {
       assertThrows(
-          Exception.class,
+          PasetoException.class,
           () ->
-              PasetoLocal.encrypt(
-                  SecretKey.fromHexString(key),
-                  hexToBytes(nonce),
-                  payload,
-                  footer,
-                  implicitAssertion));
+              Paseto.decrypt(
+                  SecretKey.fromHexString(key), encryptedToken, footer, implicitAssertion));
     } else {
       assertEquals(
           payload,

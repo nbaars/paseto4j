@@ -5,7 +5,6 @@
 package org.paseto4j.version2;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
-import static java.util.Base64.getUrlDecoder;
 import static java.util.Objects.requireNonNull;
 import static org.paseto4j.commons.ByteUtils.concat;
 import static org.paseto4j.commons.PreAuthenticationEncoder.encode;
@@ -56,7 +55,7 @@ class PasetoPublic {
     Token pasetoToken = new Token(signedMessage, V2, PURPOSE_PUBLIC, footer);
 
     // 3
-    byte[] sm = getUrlDecoder().decode(pasetoToken.getPayload());
+    byte[] sm = pasetoToken.getDecodedPayload();
     byte[] signature = Arrays.copyOfRange(sm, sm.length - 64, sm.length);
     byte[] message = Arrays.copyOfRange(sm, 0, sm.length - 64);
 

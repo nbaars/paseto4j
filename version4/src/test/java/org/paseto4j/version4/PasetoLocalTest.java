@@ -14,6 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.paseto4j.commons.Purpose;
+import org.paseto4j.commons.PasetoException;
 import org.paseto4j.commons.SecretKey;
 import org.paseto4j.commons.TestVectors;
 
@@ -75,14 +76,10 @@ class PasetoLocalTest {
       String encryptedToken) {
     if (expectFail) {
       assertThrows(
-          Exception.class,
+          PasetoException.class,
           () ->
-              PasetoLocal.encrypt(
-                  SecretKey.fromHexString(key),
-                  hexToBytes(nonce),
-                  payload,
-                  footer,
-                  implicitAssertion));
+              PasetoLocal.decrypt(
+                  SecretKey.fromHexString(key), encryptedToken, footer, implicitAssertion));
     } else {
       assertEquals(
           payload,

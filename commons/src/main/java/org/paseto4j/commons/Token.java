@@ -6,7 +6,6 @@ package org.paseto4j.commons;
 
 import static java.lang.String.format;
 import static java.nio.charset.StandardCharsets.UTF_8;
-import static java.util.Base64.getUrlDecoder;
 import static org.paseto4j.commons.Conditions.isNullOrEmpty;
 import static org.paseto4j.commons.Conditions.verify;
 
@@ -19,6 +18,7 @@ public class Token {
   private final String[] tokenParts;
   private final TokenAlgorithm tokenAlgorithm;
   private final String tokenString;
+  private final byte[] decodedPayload;
 
   Token(String tokenString, TokenAlgorithm tokenAlgorithm, String footer) {
     this.tokenString = tokenString;
@@ -31,13 +31,16 @@ public class Token {
 
     if (isNullOrEmpty(footer)) {
       verify(
-          tokenParts.length != 4,
-          "An non-empty footer has been passed, so the token should consist of exactly 4 parts");
+          tokenParts.length == 3,
+          "No footer has been passed, so the token should consist of exactly 3 parts");
     } else {
-      verify(tokenParts.length != 3, "Token should consists of exactly 3 parts");
+      verify(
+          tokenParts.length == 4,
+          "A non-empty footer has been passed, so the token should consist of exactly 4 parts");
     }
 
     validateTokenParts();
+    this.decodedPayload = Base64Url.decode(tokenParts[2]);
     verifyFooter(footer);
   }
 
@@ -57,10 +60,15 @@ public class Token {
     return tokenParts[2];
   }
 
+  /** The payload segment, decoded from canonical unpadded base64url. */
+  public byte[] getDecodedPayload() {
+    return decodedPayload.clone();
+  }
+
   private void verifyFooter(String footer) {
     if (!isNullOrEmpty(footer)) {
       verify(
-          MessageDigest.isEqual(getUrlDecoder().decode(tokenParts[3]), footer.getBytes(UTF_8)),
+          MessageDigest.isEqual(Base64Url.decode(tokenParts[3]), footer.getBytes(UTF_8)),
           "footer does not match");
     }
   }
