@@ -35,6 +35,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.paseto4j.commons.PasetoException;
 import org.paseto4j.commons.Purpose;
 import org.paseto4j.commons.TestVectors;
 
@@ -78,6 +79,9 @@ class PasetoPublicTest {
     if (expectFail) {
       assertThrows(
           Exception.class, () -> Paseto.sign(privateKey, payload, footer, implicitAssertion));
+      assertThrows(
+          PasetoException.class,
+          () -> Paseto.parse(publicKey, expectedToken, footer, implicitAssertion));
     } else {
       assertEquals(expectedToken, Paseto.sign(privateKey, payload, footer, implicitAssertion));
       assertEquals(payload, Paseto.parse(publicKey, expectedToken, footer, implicitAssertion));

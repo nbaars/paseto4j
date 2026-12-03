@@ -14,7 +14,6 @@ import com.goterl.lazysodium.LazySodiumJava;
 import com.goterl.lazysodium.SodiumJava;
 import com.goterl.lazysodium.interfaces.AEAD;
 import java.util.Arrays;
-import java.util.Base64;
 
 import org.paseto4j.commons.PasetoException;
 import org.paseto4j.commons.PreAuthenticationEncoder;
@@ -88,7 +87,7 @@ class PasetoLocal {
     Token pasetoToken = new Token(token, V2, PURPOSE_LOCAL, footer);
 
     // 3
-    byte[] ct = Base64.getUrlDecoder().decode(pasetoToken.getPayload());
+    byte[] ct = pasetoToken.getDecodedPayload();
     byte[] nonce = Arrays.copyOfRange(ct, 0, AEAD.XCHACHA20POLY1305_IETF_NPUBBYTES);
     byte[] encryptedMessage =
         Arrays.copyOfRange(ct, AEAD.XCHACHA20POLY1305_IETF_NPUBBYTES, ct.length);

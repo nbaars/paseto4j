@@ -5,7 +5,6 @@
 package org.paseto4j.version3;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
-import static java.util.Base64.getUrlDecoder;
 import static java.util.Objects.requireNonNull;
 import static org.paseto4j.commons.Conditions.verify;
 import static org.paseto4j.commons.Purpose.PURPOSE_PUBLIC;
@@ -81,7 +80,7 @@ class PasetoPublic {
     Token token = new Token(signedMessage, V3, PURPOSE_PUBLIC, footer);
 
     // 3
-    byte[] sm = getUrlDecoder().decode(token.getPayload());
+    byte[] sm = token.getDecodedPayload();
     byte[] signature = Arrays.copyOfRange(sm, sm.length - 96, sm.length);
     byte[] message = Arrays.copyOfRange(sm, 0, sm.length - 96);
 
