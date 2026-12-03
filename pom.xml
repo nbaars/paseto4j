@@ -162,18 +162,9 @@
       <plugin>
         <groupId>com.diffplug.spotless</groupId>
         <artifactId>spotless-maven-plugin</artifactId>
-        <version>2.46.1</version>
+        <version>3.12.0</version>
         <configuration>
           <formats>
-            <format>
-              <includes>
-                <include>src/**/*.java</include>
-              </includes>
-              <licenseHeader>
-                <file>${maven.multiModuleProjectDirectory}/config/license-headers/java</file>
-                <delimiter>(package|import)</delimiter>
-              </licenseHeader>
-            </format>
             <format>
               <includes>
                 <include>.gitignore</include>
@@ -198,11 +189,15 @@
               <include>src/test/java/**/*.java</include>
             </includes>
             <removeUnusedImports></removeUnusedImports>
-            <removeWildcardImports></removeWildcardImports>
+            <forbidWildcardImports></forbidWildcardImports>
             <googleJavaFormat>
               <style>GOOGLE</style>
               <reflowLongStrings>true</reflowLongStrings>
             </googleJavaFormat>
+            <licenseHeader>
+              <file>${maven.multiModuleProjectDirectory}/config/license-headers/java</file>
+              <delimiter>(package|import)</delimiter>
+            </licenseHeader>
           </java>
           <pom>
             <sortPom>
@@ -218,6 +213,8 @@
               <sortProperties>true</sortProperties>
               <sortModules>true</sortModules>
               <sortExecutions>true</sortExecutions>
+              <sortDependencies>scope,groupId,artifactId</sortDependencies>
+              <sortPlugins>scope,groupId,artifactId</sortPlugins>
             </sortPom>
           </pom>
         </configuration>
@@ -227,32 +224,6 @@
               <goal>apply</goal>
             </goals>
             <phase>compile</phase>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>com.github.ekryd.sortpom</groupId>
-        <artifactId>sortpom-maven-plugin</artifactId>
-        <version>4.0.0</version>
-        <configuration>
-          <predefinedSortOrder>recommended_2008_06</predefinedSortOrder>
-          <lineSeparator>\n</lineSeparator>
-          <encoding>${project.build.sourceEncoding}</encoding>
-          <sortProperties>true</sortProperties>
-          <sortDependencies>scope,groupId,artifactId</sortDependencies>
-          <sortPlugins>scope,groupId,artifactId</sortPlugins>
-          <sortModules>true</sortModules>
-          <createBackupFile>false</createBackupFile>
-          <nrOfIndentSpace>4</nrOfIndentSpace>
-          <ignoreLineSeparators>true</ignoreLineSeparators>
-          <keepBlankLines>false</keepBlankLines>
-        </configuration>
-        <executions>
-          <execution>
-            <goals>
-              <goal>sort</goal>
-            </goals>
-            <phase>validate</phase>
           </execution>
         </executions>
       </plugin>

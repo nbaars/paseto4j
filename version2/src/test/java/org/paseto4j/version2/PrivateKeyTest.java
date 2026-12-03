@@ -4,7 +4,14 @@
  */
 package org.paseto4j.version2;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -16,8 +23,8 @@ class PrivateKeyTest {
 
   // Test vector with 64 bytes (128 hex chars)
   private static final String VALID_KEY_HEX =
-      "707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f" +
-      "909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf";
+      "707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f"
+          + "909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf";
 
   private static final byte[] VALID_KEY_BYTES = new byte[64];
 
@@ -53,10 +60,7 @@ class PrivateKeyTest {
     Hex shortHex = new Hex(new byte[32]);
 
     // When/Then creating a PrivateKey should throw exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> new PrivateKey(shortHex)
-    );
+    PasetoException exception = assertThrows(PasetoException.class, () -> new PrivateKey(shortHex));
 
     // And the exception should mention the correct length
     assertTrue(exception.getMessage().contains("64 bytes"));
@@ -85,10 +89,8 @@ class PrivateKeyTest {
     byte[] invalidLengthBytes = new byte[length];
 
     // When/Then creating PrivateKey should throw exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> PrivateKey.fromBytes(invalidLengthBytes)
-    );
+    PasetoException exception =
+        assertThrows(PasetoException.class, () -> PrivateKey.fromBytes(invalidLengthBytes));
 
     // And the exception should mention the correct length
     assertTrue(exception.getMessage().contains("64"));
@@ -119,10 +121,8 @@ class PrivateKeyTest {
     String shortHex = VALID_KEY_HEX.substring(0, 64);
 
     // When/Then creating PrivateKey should throw exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> PrivateKey.fromHexString(shortHex)
-    );
+    PasetoException exception =
+        assertThrows(PasetoException.class, () -> PrivateKey.fromHexString(shortHex));
 
     // And the exception should mention the correct length
     assertTrue(exception.getMessage().contains("64 bytes"));

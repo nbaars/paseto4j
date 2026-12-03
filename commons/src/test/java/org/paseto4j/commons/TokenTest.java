@@ -57,8 +57,7 @@ class TokenTest {
 
   @Test
   void expectedFooterEmptyOrNull() {
-    assertThrows(
-        PasetoException.class, () -> new Token("v1.local.dfksjg.", V1, PURPOSE_LOCAL, ""));
+    assertThrows(PasetoException.class, () -> new Token("v1.local.dfksjg.", V1, PURPOSE_LOCAL, ""));
     assertThrows(
         PasetoException.class, () -> new Token("v1.local.dfksjg.", V1, PURPOSE_LOCAL, null));
   }
@@ -70,13 +69,12 @@ class TokenTest {
 
   @Test
   void footerDoesMatch() {
-    assertDoesNotThrow(
-        () ->
-            new Token(
-                token,
-                V1,
-                PURPOSE_LOCAL,
-                "{\"kid\":\"UbkK8Y6iv4GZhFp6Tx3IWLWLfNXSEvJcdT3zdR65YZxo\"}"));
+    assertDoesNotThrow(() ->
+        new Token(
+            token,
+            V1,
+            PURPOSE_LOCAL,
+            "{\"kid\":\"UbkK8Y6iv4GZhFp6Tx3IWLWLfNXSEvJcdT3zdR65YZxo\"}"));
   }
 
   @Test
@@ -108,7 +106,8 @@ class TokenTest {
   @Test
   void extraSegmentsWithFooterShouldBeRejected() {
     assertThrows(
-        PasetoException.class, () -> new Token("v1.local.dfksjg.Zm9v.eA", V1, PURPOSE_LOCAL, "foo"));
+        PasetoException.class,
+        () -> new Token("v1.local.dfksjg.Zm9v.eA", V1, PURPOSE_LOCAL, "foo"));
     assertThrows(
         PasetoException.class,
         () -> new Token("v1.local.dfksjg.Zm9v.eA.eQ", V1, PURPOSE_LOCAL, "foo"));

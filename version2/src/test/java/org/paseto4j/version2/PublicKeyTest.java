@@ -4,7 +4,12 @@
  */
 package org.paseto4j.version2;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -15,7 +20,8 @@ import org.paseto4j.commons.PasetoException;
 class PublicKeyTest {
 
   private static final byte[] VALID_KEY_BYTES = new byte[32]; // All zeros for simplicity
-  private static final String VALID_HEX_STRING = "0000000000000000000000000000000000000000000000000000000000000000";
+  private static final String VALID_HEX_STRING =
+      "0000000000000000000000000000000000000000000000000000000000000000";
 
   @Test
   void constructWithValidHex() {
@@ -36,10 +42,8 @@ class PublicKeyTest {
     Hex invalidHex = new Hex(new byte[31]); // 31 bytes instead of 32
 
     // When/Then creating a PublicKey should throw an exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> new PublicKey(invalidHex)
-    );
+    PasetoException exception =
+        assertThrows(PasetoException.class, () -> new PublicKey(invalidHex));
 
     assertTrue(exception.getMessage().contains("32 bytes"));
   }
@@ -47,10 +51,7 @@ class PublicKeyTest {
   @Test
   void constructWithNullHex() {
     // When/Then creating a PublicKey with null should throw an exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> new PublicKey(null)
-    );
+    PasetoException exception = assertThrows(PasetoException.class, () -> new PublicKey(null));
 
     assertTrue(exception.getMessage().contains("null"));
   }
@@ -71,10 +72,8 @@ class PublicKeyTest {
   @Test
   void fromBytesWithNullKey() {
     // When/Then creating a PublicKey from null bytes should throw an exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> PublicKey.fromBytes(null)
-    );
+    PasetoException exception =
+        assertThrows(PasetoException.class, () -> PublicKey.fromBytes(null));
 
     assertTrue(exception.getMessage().contains("null"));
   }
@@ -86,10 +85,8 @@ class PublicKeyTest {
     byte[] invalidKey = new byte[length];
 
     // When/Then creating a PublicKey with invalid length should throw an exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> PublicKey.fromBytes(invalidKey)
-    );
+    PasetoException exception =
+        assertThrows(PasetoException.class, () -> PublicKey.fromBytes(invalidKey));
 
     assertTrue(exception.getMessage().contains("32"));
   }
@@ -113,10 +110,7 @@ class PublicKeyTest {
     String invalidHexString = "ZZZZ0000000000000000000000000000000000000000000000000000000000";
 
     // When/Then creating a PublicKey with invalid hex should throw an exception
-    assertThrows(
-        IllegalArgumentException.class,
-        () -> PublicKey.fromHexString(invalidHexString)
-    );
+    assertThrows(IllegalArgumentException.class, () -> PublicKey.fromHexString(invalidHexString));
   }
 
   @Test
@@ -125,10 +119,8 @@ class PublicKeyTest {
     String shortHexString = "000000000000000000000000000000000000000000000000000000000000";
 
     // When/Then creating a PublicKey with wrong length should throw an exception
-    PasetoException exception = assertThrows(
-        PasetoException.class,
-        () -> PublicKey.fromHexString(shortHexString)
-    );
+    PasetoException exception =
+        assertThrows(PasetoException.class, () -> PublicKey.fromHexString(shortHexString));
 
     assertTrue(exception.getMessage().contains("32 bytes"));
   }
@@ -139,7 +131,7 @@ class PublicKeyTest {
     byte[] originalBytes = new byte[32];
     // Fill with recognizable pattern
     for (int i = 0; i < originalBytes.length; i++) {
-        originalBytes[i] = (byte) i;
+      originalBytes[i] = (byte) i;
     }
     PublicKey publicKey = PublicKey.fromBytes(originalBytes);
 

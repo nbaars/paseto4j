@@ -13,8 +13,8 @@ import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import org.bouncycastle.crypto.digests.Blake2bDigest;
 import org.bouncycastle.crypto.digests.SHA384Digest;
-import org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator;
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
+import org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator;
 import org.bouncycastle.crypto.params.Argon2Parameters;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.paseto4j.paserk.PaserkException;
@@ -49,9 +49,7 @@ public final class Crypto {
 
   public static byte[] blake2b(int length, byte[] message, byte[] key) {
     Blake2bDigest digest =
-        key == null
-            ? new Blake2bDigest(length * 8)
-            : new Blake2bDigest(key, length, null, null);
+        key == null ? new Blake2bDigest(length * 8) : new Blake2bDigest(key, length, null, null);
     digest.update(message, 0, message.length);
     byte[] output = new byte[length];
     digest.doFinal(output, 0);

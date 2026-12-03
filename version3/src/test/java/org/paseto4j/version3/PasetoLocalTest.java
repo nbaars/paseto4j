@@ -23,17 +23,16 @@ class PasetoLocalTest {
 
   private static Stream<Arguments> testVectors() throws IOException {
     return TestVectors.v3(Purpose.PURPOSE_LOCAL).stream()
-        .map(
-            test ->
-                Arguments.of(
-                    test.name,
-                    test.expectFail,
-                    test.key,
-                    test.nonce,
-                    test.payload,
-                    test.footer,
-                    test.implicitAssertion,
-                    test.token));
+        .map(test ->
+            Arguments.of(
+                test.name,
+                test.expectFail,
+                test.key,
+                test.nonce,
+                test.payload,
+                test.footer,
+                test.implicitAssertion,
+                test.token));
   }
 
   @ParameterizedTest

@@ -27,8 +27,7 @@ class PaserkV4VectorTest {
 
   @Test
   void loadsSharedVectors() throws IOException {
-    TestVectors.TestVector vector =
-        TestVectors.paserk("test-vectors/k4.secret.json").get(1);
+    TestVectors.TestVector vector = TestVectors.paserk("test-vectors/k4.secret.json").get(1);
     assertEquals(
         vector.paserk,
         org.paseto4j.paserk.version4.Paserk.encodeSecretKey(
@@ -57,7 +56,9 @@ class PaserkV4VectorTest {
     WrappingKey wrappingKey = WrappingKey.fromHexString(LOCAL_KEY);
     String pie =
         "k4.local-wrap.pie.y-PC8Zh6P1DoOBUdhRr7W8GWSgHtRKvE8PWWYA-qXy3fxJDmaRsxcZVQzuvXHZuBg5MqCgh_y5K0WbukJCrDX73Wdf631VBnE1DNHafbjnGNzFNWP59ba9ifsOAgE7Bw";
-    assertEquals(SecretKey.fromBytes(new byte[32]), org.paseto4j.paserk.version4.Paserk.unwrapLocal(pie, wrappingKey));
+    assertEquals(
+        SecretKey.fromBytes(new byte[32]),
+        org.paseto4j.paserk.version4.Paserk.unwrapLocal(pie, wrappingKey));
     String password =
         "k4.local-pw.9VvzoqE_i23NOqsP9xoijQAAAAAEAAAAAAAAAgAAAAG_uxDZC-NsYyOW8OUOqISJqgHN8xIfAXiPfmFTfB4GPidUzm4aKzMGJmZtRPeyZCV11MxEJS3VMIRHXxYsfUQsmWLALpFwqUhxZdk_ymFcK2Nk0-N7CVp-";
     assertEquals(

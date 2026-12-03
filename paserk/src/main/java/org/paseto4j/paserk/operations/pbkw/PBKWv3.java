@@ -51,8 +51,7 @@ public final class PBKWv3 {
     return unwrap(paserk, password, limits, "k3.secret-pw.", SECRET_LENGTH);
   }
 
-  private String wrap(
-      byte[] key, byte[] password, V3PasswordOptions options, String header) {
+  private String wrap(byte[] key, byte[] password, V3PasswordOptions options, String header) {
     Objects.requireNonNull(password, "password");
     Objects.requireNonNull(options, "options");
     byte[] salt = new byte[32];
@@ -63,8 +62,7 @@ public final class PBKWv3 {
     byte[] preKey = Crypto.pbkdf2Sha384(password, salt, options.iterations(), 32);
     byte[] encryptionKey =
         Arrays.copyOf(Crypto.sha384(concat(new byte[] {ENCRYPTION_DOMAIN}, preKey)), 32);
-    byte[] authenticationKey =
-        Crypto.sha384(concat(new byte[] {AUTHENTICATION_DOMAIN}, preKey));
+    byte[] authenticationKey = Crypto.sha384(concat(new byte[] {AUTHENTICATION_DOMAIN}, preKey));
     byte[] encryptedKey = Crypto.aes256Ctr(key, encryptionKey, nonce);
     byte[] tag =
         Crypto.hmacSha384(
@@ -76,11 +74,7 @@ public final class PBKWv3 {
   }
 
   private byte[] unwrap(
-      String paserk,
-      byte[] password,
-      PasswordLimits limits,
-      String header,
-      int plaintextLength) {
+      String paserk, byte[] password, PasswordLimits limits, String header, int plaintextLength) {
     Objects.requireNonNull(password, "password");
     Objects.requireNonNull(limits, "limits");
     byte[] wrapped = Util.decode(Util.payload(paserk, header));
@@ -97,8 +91,7 @@ public final class PBKWv3 {
       throw new PaserkException("PBKDF2 iterations exceed the configured limit");
     }
     byte[] preKey = Crypto.pbkdf2Sha384(password, salt, iterations, 32);
-    byte[] authenticationKey =
-        Crypto.sha384(concat(new byte[] {AUTHENTICATION_DOMAIN}, preKey));
+    byte[] authenticationKey = Crypto.sha384(concat(new byte[] {AUTHENTICATION_DOMAIN}, preKey));
     byte[] expectedTag =
         Crypto.hmacSha384(
             authenticationKey,

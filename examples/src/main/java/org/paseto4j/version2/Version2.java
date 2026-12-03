@@ -4,10 +4,9 @@
  */
 package org.paseto4j.version2;
 
-import java.security.SignatureException;
-
 import com.goterl.lazysodium.LazySodiumJava;
 import com.goterl.lazysodium.SodiumJava;
+import java.security.SignatureException;
 import org.paseto4j.version1.CryptoFunctions;
 
 public class Version2 {

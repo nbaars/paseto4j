@@ -99,7 +99,8 @@ abstract class PieVersion implements WrapInterface {
     byte[] tag =
         authenticate(concat(header.getBytes(US_ASCII), nonce, ciphertext), authenticationKey);
     byte[] output = concat(tag, nonce, ciphertext);
-    Util.wipe(wrappingKeyBytes, encryptionMaterial, encryptionKey, encryptionNonce, authenticationKey);
+    Util.wipe(
+        wrappingKeyBytes, encryptionMaterial, encryptionKey, encryptionNonce, authenticationKey);
     return header + Util.encode(output);
   }
 

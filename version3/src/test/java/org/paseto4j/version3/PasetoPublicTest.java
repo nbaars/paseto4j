@@ -90,16 +90,15 @@ class PasetoPublicTest {
 
   private static Stream<Arguments> testVectors() throws IOException {
     return TestVectors.v3(Purpose.PURPOSE_PUBLIC).stream()
-        .map(
-            test ->
-                Arguments.of(
-                    test.name,
-                    test.expectFail,
-                    test.secretKeyPem,
-                    test.payload,
-                    test.footer,
-                    test.implicitAssertion,
-                    test.token));
+        .map(test ->
+            Arguments.of(
+                test.name,
+                test.expectFail,
+                test.secretKeyPem,
+                test.payload,
+                test.footer,
+                test.implicitAssertion,
+                test.token));
   }
 
   @Test
@@ -123,7 +122,12 @@ class PasetoPublicTest {
   @Test
   void signingWhereASNPartsShouldBePadded() throws IOException, SignatureException {
     var pem =
-        "-----BEGIN EC PRIVATE KEY-----\nMIGkAgEBBDBKvAg41dsJ64e+CY5Ona1PdhkHtDXZawacdj4fcUQVqR2hy19NML7S\nWpHchEsBzCegBwYFK4EEACKhZANiAARnuVQrWJkAJ7tBA9HkSvgpyn6haQQHZ4a2\nKqJwZ6LwVujOpP4gOPaIrL0fGDR2zQSZMaggHfYemqordD9nq9oPzBwVI+KZ8Rnq\nl35zsijbS3D6g5tN1cfcxtmB9c/2KVs=\n-----END EC PRIVATE KEY-----";
+        "-----BEGIN EC PRIVATE KEY-----\n"
+            + "MIGkAgEBBDBKvAg41dsJ64e+CY5Ona1PdhkHtDXZawacdj4fcUQVqR2hy19NML7S\n"
+            + "WpHchEsBzCegBwYFK4EEACKhZANiAARnuVQrWJkAJ7tBA9HkSvgpyn6haQQHZ4a2\n"
+            + "KqJwZ6LwVujOpP4gOPaIrL0fGDR2zQSZMaggHfYemqordD9nq9oPzBwVI+KZ8Rnq\n"
+            + "l35zsijbS3D6g5tN1cfcxtmB9c/2KVs=\n"
+            + "-----END EC PRIVATE KEY-----";
     var keyPair = readEC(pem);
     var expectedPayload = "test message";
 

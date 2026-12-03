@@ -16,8 +16,8 @@ import java.util.Base64;
 import java.util.List;
 import java.util.stream.Stream;
 import org.bouncycastle.asn1.ASN1OctetString;
-import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.ASN1Primitive;
+import org.bouncycastle.asn1.ASN1Sequence;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -35,26 +35,40 @@ class PaserkOfficialVectorTest {
 
   private static final List<String> RESOURCES =
       List.of(
-          "k3.local.json", "k4.local.json", "k3.lid.json", "k4.lid.json",
-          "k3.public.json", "k4.public.json", "k3.pid.json", "k4.pid.json",
-          "k3.secret.json", "k4.secret.json", "k3.sid.json", "k4.sid.json",
-          "k3.local-wrap.pie.json", "k4.local-wrap.pie.json",
-          "k3.secret-wrap.pie.json", "k4.secret-wrap.pie.json",
-          "k3.local-pw.json", "k4.local-pw.json",
-          "k3.secret-pw.json", "k4.secret-pw.json", "k3.seal.json", "k4.seal.json");
+          "k3.local.json",
+          "k4.local.json",
+          "k3.lid.json",
+          "k4.lid.json",
+          "k3.public.json",
+          "k4.public.json",
+          "k3.pid.json",
+          "k4.pid.json",
+          "k3.secret.json",
+          "k4.secret.json",
+          "k3.sid.json",
+          "k4.sid.json",
+          "k3.local-wrap.pie.json",
+          "k4.local-wrap.pie.json",
+          "k3.secret-wrap.pie.json",
+          "k4.secret-wrap.pie.json",
+          "k3.local-pw.json",
+          "k4.local-pw.json",
+          "k3.secret-pw.json",
+          "k4.secret-pw.json",
+          "k3.seal.json",
+          "k4.seal.json");
 
   static Stream<Arguments> vectors() throws IOException {
     return RESOURCES.stream()
-        .flatMap(
-            resource -> {
-              try {
-                Version version = resource.startsWith("k3.") ? Version.V3 : Version.V4;
-                return TestVectors.paserk("test-vectors/" + resource).stream()
-                    .map(vector -> Arguments.of(version, resource, vector));
-              } catch (IOException e) {
-                throw new IllegalStateException("Unable to read " + resource, e);
-              }
-            });
+        .flatMap(resource -> {
+          try {
+            Version version = resource.startsWith("k3.") ? Version.V3 : Version.V4;
+            return TestVectors.paserk("test-vectors/" + resource).stream()
+                .map(vector -> Arguments.of(version, resource, vector));
+          } catch (IOException e) {
+            throw new IllegalStateException("Unable to read " + resource, e);
+          }
+        });
   }
 
   @ParameterizedTest(name = "{1}: {2}")
@@ -76,10 +90,7 @@ class PaserkOfficialVectorTest {
       if (vector.expectFail) {
         assertThrows(
             RuntimeException.class,
-            () ->
-                localId(
-                    version,
-                    encodeLocal(version, SecretKey.fromBytes(bytes(vector.key)))));
+            () -> localId(version, encodeLocal(version, SecretKey.fromBytes(bytes(vector.key)))));
       } else {
         String local = encodeLocal(version, SecretKey.fromBytes(bytes(vector.key)));
         assertEquals(vector.paserk, localId(version, local));
@@ -101,7 +112,8 @@ class PaserkOfficialVectorTest {
       if (vector.expectFail) {
         assertThrows(PaserkException.class, () -> decodeSecret(version, vector.paserk));
       } else {
-        assertArrayEquals(bytes(vector.key), encodeSecret(version, decodeSecret(version, vector.paserk)));
+        assertArrayEquals(
+            bytes(vector.key), encodeSecret(version, decodeSecret(version, vector.paserk)));
       }
     } else if (type.equals("sid")) {
       if (vector.expectFail) {
@@ -110,8 +122,7 @@ class PaserkOfficialVectorTest {
             () -> decodeSecret(version, new SecretType(version).encode(bytes(vector.key))));
       } else {
         assertEquals(
-            vector.paserk,
-            secretId(version, new SecretType(version).encode(bytes(vector.key))));
+            vector.paserk, secretId(version, new SecretType(version).encode(bytes(vector.key))));
       }
     } else if (type.endsWith("wrap.pie")) {
       executePie(version, type.startsWith("secret"), vector);
@@ -124,8 +135,7 @@ class PaserkOfficialVectorTest {
     }
   }
 
-  private static void executePie(
-      Version version, boolean secret, TestVectors.TestVector vector) {
+  private static void executePie(Version version, boolean secret, TestVectors.TestVector vector) {
     WrappingKey wrappingKey = WrappingKey.fromBytes(bytes(vector.wrappingKey));
     if (vector.expectFail) {
       assertThrows(
@@ -174,18 +184,11 @@ class PaserkOfficialVectorTest {
     if (vector.expectFail) {
       assertThrows(
           PaserkException.class,
-          () ->
-              unseal(
-                  version,
-                  vector.paserk,
-                  sealingSecretKey(version, vector.sealingSecretKey)));
+          () -> unseal(version, vector.paserk, sealingSecretKey(version, vector.sealingSecretKey)));
     } else {
       assertArrayEquals(
           bytes(vector.unsealed),
-          unseal(
-                  version,
-                  vector.paserk,
-                  sealingSecretKey(version, vector.sealingSecretKey))
+          unseal(version, vector.paserk, sealingSecretKey(version, vector.sealingSecretKey))
               .toBytes());
     }
   }
@@ -197,7 +200,8 @@ class PaserkOfficialVectorTest {
         ASN1Sequence sequence =
             ASN1Sequence.getInstance(ASN1Primitive.fromByteArray(Base64.getDecoder().decode(body)));
         return SealingSecretKey.from(
-            KeyEncoding.decodeV3Secret(ASN1OctetString.getInstance(sequence.getObjectAt(1)).getOctets()));
+            KeyEncoding.decodeV3Secret(
+                ASN1OctetString.getInstance(sequence.getObjectAt(1)).getOctets()));
       } catch (Exception e) {
         throw new AssertionError("Unable to decode reference P-384 sealing key", e);
       }
@@ -238,8 +242,10 @@ class PaserkOfficialVectorTest {
 
   private static String encodePublic(Version v, Object key) {
     return v == Version.V3
-        ? org.paseto4j.paserk.version3.Paserk.encodePublicKey((java.security.interfaces.ECPublicKey) key)
-        : org.paseto4j.paserk.version4.Paserk.encodePublicKey((java.security.interfaces.EdECPublicKey) key);
+        ? org.paseto4j.paserk.version3.Paserk.encodePublicKey(
+            (java.security.interfaces.ECPublicKey) key)
+        : org.paseto4j.paserk.version4.Paserk.encodePublicKey(
+            (java.security.interfaces.EdECPublicKey) key);
   }
 
   private static String encodePublic(Version v, byte[] raw) {

@@ -5,7 +5,6 @@
 package org.paseto4j.paserk;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.security.interfaces.ECPrivateKey;
@@ -36,7 +35,8 @@ class KeyEncodingTest {
     assertArrayEquals(bytes(V3_SECRET), KeyEncoding.encodeV3Secret(secret));
     assertArrayEquals(bytes(V3_PUBLIC), KeyEncoding.encodeV3Public(publicKey));
     byte[] derivedPublic = KeyEncoding.encodeV3Public(KeyEncoding.deriveV3Public(secret));
-    assertArrayEquals(derivedPublic, KeyEncoding.encodeV3Public(KeyEncoding.decodeV3Public(derivedPublic)));
+    assertArrayEquals(
+        derivedPublic, KeyEncoding.encodeV3Public(KeyEncoding.decodeV3Public(derivedPublic)));
   }
 
   @Test
@@ -46,7 +46,8 @@ class KeyEncodingTest {
 
     assertArrayEquals(bytes(V4_SECRET), KeyEncoding.encodeV4Secret(secret));
     assertArrayEquals(bytes(V4_PUBLIC), KeyEncoding.encodeV4Public(publicKey));
-    assertArrayEquals(bytes(V4_PUBLIC), KeyEncoding.encodeV4Public(KeyEncoding.deriveV4Public(secret)));
+    assertArrayEquals(
+        bytes(V4_PUBLIC), KeyEncoding.encodeV4Public(KeyEncoding.deriveV4Public(secret)));
   }
 
   @Test

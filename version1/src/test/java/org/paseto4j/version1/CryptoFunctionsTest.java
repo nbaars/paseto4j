@@ -4,7 +4,12 @@
  */
 package org.paseto4j.version1;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.paseto4j.commons.HexToBytes.hexToBytes;
 
 import java.nio.charset.StandardCharsets;
@@ -112,7 +117,8 @@ class CryptoFunctionsTest {
     assertArrayEquals(hmac, hmac2, "HMAC should be deterministic");
 
     // But with different inputs it should produce different results
-    byte[] hmac3 = CryptoFunctions.hmac384(key, "different-message".getBytes(StandardCharsets.UTF_8));
+    byte[] hmac3 =
+        CryptoFunctions.hmac384(key, "different-message".getBytes(StandardCharsets.UTF_8));
     assertFalse(Arrays.equals(hmac, hmac3), "Different messages should produce different HMACs");
   }
 
@@ -154,7 +160,9 @@ class CryptoFunctionsTest {
     }
 
     byte[] keyMaterial2 = CryptoFunctions.hkdfSha384(TEST_KEY, differentSalt, TEST_INFO);
-    byte[] keyMaterial3 = CryptoFunctions.hkdfSha384(TEST_KEY, TEST_SALT, "different-info".getBytes(StandardCharsets.UTF_8));
+    byte[] keyMaterial3 =
+        CryptoFunctions.hkdfSha384(
+            TEST_KEY, TEST_SALT, "different-info".getBytes(StandardCharsets.UTF_8));
 
     // Then all results should have the same length
     assertEquals(32, keyMaterial2.length);
@@ -167,8 +175,10 @@ class CryptoFunctionsTest {
   @Test
   void signAndVerifyRsaPssSha384Works() {
     // Given an RSA key pair and a message
-    RSAPrivateKey privateKey = CryptoFunctions.convertBytesToRSAPrivateKey(hexToBytes(RSA_PRIVATE_KEY_HEX));
-    RSAPublicKey publicKey = CryptoFunctions.convertBytesToRSAPublicKey(hexToBytes(RSA_PUBLIC_KEY_HEX));
+    RSAPrivateKey privateKey =
+        CryptoFunctions.convertBytesToRSAPrivateKey(hexToBytes(RSA_PRIVATE_KEY_HEX));
+    RSAPublicKey publicKey =
+        CryptoFunctions.convertBytesToRSAPublicKey(hexToBytes(RSA_PUBLIC_KEY_HEX));
     byte[] message = TEST_MESSAGE.getBytes(StandardCharsets.UTF_8);
 
     // When signing
@@ -183,20 +193,23 @@ class CryptoFunctionsTest {
 
     // But verification should fail with a modified message
     byte[] modifiedMessage = (TEST_MESSAGE + "-modified").getBytes(StandardCharsets.UTF_8);
-    boolean verifiedModified = CryptoFunctions.verifyRsaPssSha384(publicKey, modifiedMessage, signature);
+    boolean verifiedModified =
+        CryptoFunctions.verifyRsaPssSha384(publicKey, modifiedMessage, signature);
     assertFalse(verifiedModified, "Signature verification should fail with modified message");
 
     // And verification should fail with a tampered signature
     byte[] tamperedSignature = signature.clone();
     tamperedSignature[0] = (byte) (tamperedSignature[0] + 1);
-    boolean verifiedTampered = CryptoFunctions.verifyRsaPssSha384(publicKey, message, tamperedSignature);
+    boolean verifiedTampered =
+        CryptoFunctions.verifyRsaPssSha384(publicKey, message, tamperedSignature);
     assertFalse(verifiedTampered, "Signature verification should fail with tampered signature");
   }
 
   @Test
   void convertBytesToRSAPrivateKeyWorks() {
     // When converting bytes to an RSA private key
-    RSAPrivateKey privateKey = CryptoFunctions.convertBytesToRSAPrivateKey(hexToBytes(RSA_PRIVATE_KEY_HEX));
+    RSAPrivateKey privateKey =
+        CryptoFunctions.convertBytesToRSAPrivateKey(hexToBytes(RSA_PRIVATE_KEY_HEX));
 
     // Then the key should not be null
     assertNotNull(privateKey);
@@ -209,7 +222,8 @@ class CryptoFunctionsTest {
   @Test
   void convertBytesToRSAPublicKeyWorks() {
     // When converting bytes to an RSA public key
-    RSAPublicKey publicKey = CryptoFunctions.convertBytesToRSAPublicKey(hexToBytes(RSA_PUBLIC_KEY_HEX));
+    RSAPublicKey publicKey =
+        CryptoFunctions.convertBytesToRSAPublicKey(hexToBytes(RSA_PUBLIC_KEY_HEX));
 
     // Then the key should not be null
     assertNotNull(publicKey);
@@ -226,8 +240,9 @@ class CryptoFunctionsTest {
     // Then an exception should be thrown
     assertThrows(
         IllegalArgumentException.class,
-        () -> CryptoFunctions.convertBytesToRSAPrivateKey(invalidInput.getBytes(StandardCharsets.UTF_8))
-    );
+        () ->
+            CryptoFunctions.convertBytesToRSAPrivateKey(
+                invalidInput.getBytes(StandardCharsets.UTF_8)));
   }
 
   @ParameterizedTest
@@ -237,7 +252,8 @@ class CryptoFunctionsTest {
     // Then an exception should be thrown
     assertThrows(
         IllegalArgumentException.class,
-        () -> CryptoFunctions.convertBytesToRSAPublicKey(invalidInput.getBytes(StandardCharsets.UTF_8))
-    );
+        () ->
+            CryptoFunctions.convertBytesToRSAPublicKey(
+                invalidInput.getBytes(StandardCharsets.UTF_8)));
   }
 }
