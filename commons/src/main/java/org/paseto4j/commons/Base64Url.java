@@ -4,6 +4,9 @@
  */
 package org.paseto4j.commons;
 
+import static java.nio.charset.StandardCharsets.US_ASCII;
+
+import java.security.MessageDigest;
 import java.util.Base64;
 import java.util.regex.Pattern;
 
@@ -40,7 +43,8 @@ public final class Base64Url {
     } catch (IllegalArgumentException e) {
       throw new PasetoException("Invalid base64url encoding", e);
     }
-    if (!encode(decoded).equals(encoded)) {
+    // Constant-time: PASERK also decodes secret key material through this method
+    if (!MessageDigest.isEqual(encode(decoded).getBytes(US_ASCII), encoded.getBytes(US_ASCII))) {
       throw new PasetoException("Non-canonical base64url encoding");
     }
     return decoded;
