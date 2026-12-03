@@ -33,7 +33,8 @@ public final class PKEv4 implements PKEInterface {
   private static final byte ENCRYPTION_DOMAIN = 0x01;
   private static final byte AUTHENTICATION_DOMAIN = 0x02;
   private static final int KEY_LENGTH = 32;
-  private static final BigInteger FIELD_PRIME = BigInteger.ONE.shiftLeft(255).subtract(BigInteger.valueOf(19));
+  private static final BigInteger FIELD_PRIME =
+      BigInteger.ONE.shiftLeft(255).subtract(BigInteger.valueOf(19));
 
   private final SecureRandom random;
 
@@ -66,17 +67,9 @@ public final class PKEv4 implements PKEInterface {
       throw new PaserkException("Unable to perform X25519 key agreement", e);
     }
     byte[] encryptionKey =
-        derive(
-            ENCRYPTION_DOMAIN,
-            sharedSecret,
-            ephemeralPublic,
-            recipientMontgomery);
+        derive(ENCRYPTION_DOMAIN, sharedSecret, ephemeralPublic, recipientMontgomery);
     byte[] authenticationKey =
-        derive(
-            AUTHENTICATION_DOMAIN,
-            sharedSecret,
-            ephemeralPublic,
-            recipientMontgomery);
+        derive(AUTHENTICATION_DOMAIN, sharedSecret, ephemeralPublic, recipientMontgomery);
     byte[] nonce = Crypto.blake2b(24, concat(ephemeralPublic, recipientMontgomery));
     byte[] encryptedKey = Crypto.xChaCha20(localKey, encryptionKey, nonce);
     byte[] tag =
@@ -85,12 +78,7 @@ public final class PKEv4 implements PKEInterface {
             concat(HEADER.getBytes(US_ASCII), ephemeralPublic, encryptedKey),
             authenticationKey);
     byte[] output = concat(tag, ephemeralPublic, encryptedKey);
-    Util.wipe(
-        recipientMontgomery,
-        sharedSecret,
-        encryptionKey,
-        authenticationKey,
-        nonce);
+    Util.wipe(recipientMontgomery, sharedSecret, encryptionKey, authenticationKey, nonce);
     return HEADER + Util.encode(output);
   }
 
@@ -118,11 +106,7 @@ public final class PKEv4 implements PKEInterface {
       throw new PaserkException("Unable to perform X25519 key agreement", e);
     }
     byte[] authenticationKey =
-        derive(
-            AUTHENTICATION_DOMAIN,
-            sharedSecret,
-            ephemeralPublic,
-            recipientMontgomery);
+        derive(AUTHENTICATION_DOMAIN, sharedSecret, ephemeralPublic, recipientMontgomery);
     byte[] expectedTag =
         Crypto.blake2b(
             32,
@@ -130,20 +114,11 @@ public final class PKEv4 implements PKEInterface {
             authenticationKey);
     if (!MessageDigest.isEqual(tag, expectedTag)) {
       Util.wipe(
-          secret,
-          x25519Secret,
-          sharedSecret,
-          recipientMontgomery,
-          authenticationKey,
-          expectedTag);
+          secret, x25519Secret, sharedSecret, recipientMontgomery, authenticationKey, expectedTag);
       throw new PaserkException("Invalid sealed-key authentication tag");
     }
     byte[] encryptionKey =
-        derive(
-            ENCRYPTION_DOMAIN,
-            sharedSecret,
-            ephemeralPublic,
-            recipientMontgomery);
+        derive(ENCRYPTION_DOMAIN, sharedSecret, ephemeralPublic, recipientMontgomery);
     byte[] nonce = Crypto.blake2b(24, concat(ephemeralPublic, recipientMontgomery));
     byte[] localKey = Crypto.xChaCha20(encryptedKey, encryptionKey, nonce);
     Util.wipe(
@@ -183,10 +158,7 @@ public final class PKEv4 implements PKEInterface {
       throw new PaserkException("Ed25519 sealing public key cannot be converted to X25519");
     }
     BigInteger u =
-        BigInteger.ONE
-            .add(y)
-            .multiply(denominator.modInverse(FIELD_PRIME))
-            .mod(FIELD_PRIME);
+        BigInteger.ONE.add(y).multiply(denominator.modInverse(FIELD_PRIME)).mod(FIELD_PRIME);
     byte[] bigEndian = unsignedBigEndian(u, KEY_LENGTH);
     reverse(bigEndian);
     return bigEndian;

@@ -4,18 +4,17 @@
  */
 package org.paseto4j.commons;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.util.stream.Stream;
-
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HexToBytesTest {
 
@@ -32,12 +31,11 @@ class HexToBytesTest {
   static Stream<Arguments> validHexStringsProvider() {
     return Stream.of(
         // Standard lowercase
-        Arguments.of("deadbeef", new byte[]{(byte) 0xde, (byte) 0xad, (byte) 0xbe, (byte) 0xef}),
+        Arguments.of("deadbeef", new byte[] {(byte) 0xde, (byte) 0xad, (byte) 0xbe, (byte) 0xef}),
         // Uppercase
-        Arguments.of("DEADBEEF", new byte[]{(byte) 0xde, (byte) 0xad, (byte) 0xbe, (byte) 0xef}),
+        Arguments.of("DEADBEEF", new byte[] {(byte) 0xde, (byte) 0xad, (byte) 0xbe, (byte) 0xef}),
         // Mixed case
-        Arguments.of("DeAdBeEf", new byte[]{(byte) 0xde, (byte) 0xad, (byte) 0xbe, (byte) 0xef})
-    );
+        Arguments.of("DeAdBeEf", new byte[] {(byte) 0xde, (byte) 0xad, (byte) 0xbe, (byte) 0xef}));
   }
 
   @Test

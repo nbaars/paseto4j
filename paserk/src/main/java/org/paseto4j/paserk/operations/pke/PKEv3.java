@@ -99,8 +99,7 @@ public final class PKEv3 implements PKEInterface {
     }
     byte[] tag = Util.slice(sealed, 0, TAG_LENGTH);
     byte[] ephemeralPublic = Util.slice(sealed, TAG_LENGTH, PUBLIC_KEY_LENGTH);
-    byte[] encryptedKey =
-        Util.slice(sealed, TAG_LENGTH + PUBLIC_KEY_LENGTH, LOCAL_KEY_LENGTH);
+    byte[] encryptedKey = Util.slice(sealed, TAG_LENGTH + PUBLIC_KEY_LENGTH, LOCAL_KEY_LENGTH);
     ECPublicKey ephemeral = KeyEncoding.decodeV3Public(ephemeralPublic);
     ECPrivateKey recipient = (ECPrivateKey) secretKey.key();
     byte[] recipientPublic = KeyEncoding.encodeV3Public(KeyEncoding.deriveV3Public(recipient));
@@ -132,12 +131,7 @@ public final class PKEv3 implements PKEInterface {
     byte[] nonce = Arrays.copyOfRange(encryptionMaterial, 32, 48);
     byte[] localKey = Crypto.aes256Ctr(encryptedKey, encryptionKey, nonce);
     Util.wipe(
-        sharedSecret,
-        authenticationKey,
-        expectedTag,
-        encryptionMaterial,
-        encryptionKey,
-        nonce);
+        sharedSecret, authenticationKey, expectedTag, encryptionMaterial, encryptionKey, nonce);
     return localKey;
   }
 

@@ -4,9 +4,9 @@
  */
 package org.paseto4j.version2;
 
+import org.paseto4j.commons.Conditions;
 import org.paseto4j.commons.Hex;
 import org.paseto4j.commons.PasetoException;
-import org.paseto4j.commons.Conditions;
 
 /**
  * Represents a private key for use with PASETO Version 2 tokens. This class is immutable and

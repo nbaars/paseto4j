@@ -7,7 +7,6 @@ package org.paseto4j.version4;
 import java.security.SignatureException;
 import java.security.interfaces.EdECPrivateKey;
 import java.security.interfaces.EdECPublicKey;
-
 import org.paseto4j.commons.SecretKey;
 
 public class Paseto {

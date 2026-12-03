@@ -26,7 +26,6 @@ public record V4PasswordOptions(long memoryBytes, int iterations, int parallelis
   }
 
   public static V4PasswordOptions defaults() {
-    return new V4PasswordOptions(
-        DEFAULT_MEMORY_BYTES, DEFAULT_ITERATIONS, DEFAULT_PARALLELISM);
+    return new V4PasswordOptions(DEFAULT_MEMORY_BYTES, DEFAULT_ITERATIONS, DEFAULT_PARALLELISM);
   }
 }

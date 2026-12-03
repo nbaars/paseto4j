@@ -34,17 +34,16 @@ public class PasetoPublicTest {
 
   private static Stream<Arguments> testVectors() throws IOException {
     return TestVectors.v4(Purpose.PURPOSE_PUBLIC).stream()
-        .map(
-            test ->
-                Arguments.of(
-                    test.name,
-                    test.expectFail,
-                    test.publicKeyPem,
-                    test.secretKeyPem,
-                    test.payload,
-                    test.footer,
-                    test.implicitAssertion,
-                    test.token));
+        .map(test ->
+            Arguments.of(
+                test.name,
+                test.expectFail,
+                test.publicKeyPem,
+                test.secretKeyPem,
+                test.payload,
+                test.footer,
+                test.implicitAssertion,
+                test.token));
   }
 
   @ParameterizedTest

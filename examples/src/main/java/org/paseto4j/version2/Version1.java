@@ -11,7 +11,6 @@ import java.security.SecureRandom;
 import java.security.SignatureException;
 import java.security.interfaces.RSAPrivateCrtKey;
 import java.security.interfaces.RSAPublicKey;
-
 import org.paseto4j.commons.SecretKey;
 import org.paseto4j.version1.Paseto;
 

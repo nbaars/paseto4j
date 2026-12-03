@@ -18,7 +18,8 @@ class SecretKeyTest {
 
   private static final byte[] SECRET_KEY =
       HexToBytes.hexToBytes("707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f");
-  private static final String SECRET_KEY_HEX = "707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f";
+  private static final String SECRET_KEY_HEX =
+      "707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f";
 
   @Test
   void nullKeyShouldThrowException() {

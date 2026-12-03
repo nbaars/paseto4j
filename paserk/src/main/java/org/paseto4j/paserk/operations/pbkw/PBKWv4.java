@@ -50,8 +50,7 @@ public final class PBKWv4 {
     return unwrap(paserk, password, limits, "k4.secret-pw.", SECRET_LENGTH);
   }
 
-  private String wrap(
-      byte[] key, byte[] password, V4PasswordOptions options, String header) {
+  private String wrap(byte[] key, byte[] password, V4PasswordOptions options, String header) {
     Objects.requireNonNull(password, "password");
     Objects.requireNonNull(options, "options");
     byte[] salt = new byte[16];
@@ -69,8 +68,7 @@ public final class PBKWv4 {
             options.iterations(),
             options.parallelism(),
             32);
-    byte[] encryptionKey =
-        Crypto.blake2b(32, concat(new byte[] {ENCRYPTION_DOMAIN}, preKey));
+    byte[] encryptionKey = Crypto.blake2b(32, concat(new byte[] {ENCRYPTION_DOMAIN}, preKey));
     byte[] authenticationKey =
         Crypto.blake2b(32, concat(new byte[] {AUTHENTICATION_DOMAIN}, preKey));
     byte[] encryptedKey = Crypto.xChaCha20(key, encryptionKey, nonce);
@@ -86,18 +84,13 @@ public final class PBKWv4 {
                 nonce,
                 encryptedKey),
             authenticationKey);
-    byte[] output =
-        concat(salt, memory, iterations, parallelism, nonce, encryptedKey, tag);
+    byte[] output = concat(salt, memory, iterations, parallelism, nonce, encryptedKey, tag);
     Util.wipe(preKey, encryptionKey, authenticationKey);
     return header + Util.encode(output);
   }
 
   private byte[] unwrap(
-      String paserk,
-      byte[] password,
-      PasswordLimits limits,
-      String header,
-      int plaintextLength) {
+      String paserk, byte[] password, PasswordLimits limits, String header, int plaintextLength) {
     Objects.requireNonNull(password, "password");
     Objects.requireNonNull(limits, "limits");
     byte[] wrapped = Util.decode(Util.payload(paserk, header));
@@ -117,12 +110,7 @@ public final class PBKWv4 {
     validateParameters(memory, iterations, parallelism, limits);
     byte[] preKey =
         Crypto.argon2id(
-            password,
-            salt,
-            Math.toIntExact(memory / 1024),
-            iterations,
-            parallelism,
-            32);
+            password, salt, Math.toIntExact(memory / 1024), iterations, parallelism, 32);
     byte[] authenticationKey =
         Crypto.blake2b(32, concat(new byte[] {AUTHENTICATION_DOMAIN}, preKey));
     byte[] expectedTag =
@@ -141,8 +129,7 @@ public final class PBKWv4 {
       Util.wipe(preKey, authenticationKey, expectedTag);
       throw new PaserkException("Invalid password or wrapped key");
     }
-    byte[] encryptionKey =
-        Crypto.blake2b(32, concat(new byte[] {ENCRYPTION_DOMAIN}, preKey));
+    byte[] encryptionKey = Crypto.blake2b(32, concat(new byte[] {ENCRYPTION_DOMAIN}, preKey));
     byte[] plaintext = Crypto.xChaCha20(encryptedKey, encryptionKey, nonce);
     Util.wipe(preKey, authenticationKey, expectedTag, encryptionKey);
     requireLength(plaintext, plaintextLength);

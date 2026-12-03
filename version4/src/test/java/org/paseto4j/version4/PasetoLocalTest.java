@@ -13,25 +13,24 @@ import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.paseto4j.commons.Purpose;
 import org.paseto4j.commons.PasetoException;
+import org.paseto4j.commons.Purpose;
 import org.paseto4j.commons.SecretKey;
 import org.paseto4j.commons.TestVectors;
 
 class PasetoLocalTest {
   private static Stream<Arguments> testVectors() throws IOException {
     return TestVectors.v4(Purpose.PURPOSE_LOCAL).stream()
-        .map(
-            test ->
-                Arguments.of(
-                    test.name,
-                    test.expectFail,
-                    test.key,
-                    test.nonce,
-                    test.payload,
-                    test.footer,
-                    test.implicitAssertion,
-                    test.token));
+        .map(test ->
+            Arguments.of(
+                test.name,
+                test.expectFail,
+                test.key,
+                test.nonce,
+                test.payload,
+                test.footer,
+                test.implicitAssertion,
+                test.token));
   }
 
   @ParameterizedTest

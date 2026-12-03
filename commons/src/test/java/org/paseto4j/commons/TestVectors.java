@@ -4,8 +4,8 @@
  */
 package org.paseto4j.commons;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.List;
@@ -76,17 +76,15 @@ public class TestVectors {
 
   public static List<TestVector> v3(Purpose purpose) throws IOException {
     return read("test-vectors/" + Version.V3 + ".json").tests.stream()
-        .filter(
-            vector ->
-                purpose == Purpose.PURPOSE_LOCAL ? vector.key != null : vector.secretKeyPem != null)
+        .filter(vector ->
+            purpose == Purpose.PURPOSE_LOCAL ? vector.key != null : vector.secretKeyPem != null)
         .collect(Collectors.toList());
   }
 
   public static List<TestVector> v4(Purpose purpose) throws IOException {
     return read("test-vectors/" + Version.V4 + ".json").tests.stream()
-        .filter(
-            vector ->
-                purpose == Purpose.PURPOSE_LOCAL ? vector.key != null : vector.secretKeyPem != null)
+        .filter(vector ->
+            purpose == Purpose.PURPOSE_LOCAL ? vector.key != null : vector.secretKeyPem != null)
         .collect(Collectors.toList());
   }
 

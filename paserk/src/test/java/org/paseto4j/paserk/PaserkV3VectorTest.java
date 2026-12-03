@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.paseto4j.commons.HexToBytes;
 import org.paseto4j.commons.SecretKey;
 import org.paseto4j.commons.TestVectors;
-import org.paseto4j.commons.Version;
 import org.paseto4j.paserk.keys.KeyEncoding;
 import org.paseto4j.paserk.operations.key.SealingSecretKey;
 
@@ -26,8 +25,7 @@ class PaserkV3VectorTest {
 
   @Test
   void loadsSharedVectors() throws IOException {
-    TestVectors.TestVector vector =
-        TestVectors.paserk("test-vectors/k3.local.json").get(1);
+    TestVectors.TestVector vector = TestVectors.paserk("test-vectors/k3.local.json").get(1);
     assertEquals(
         vector.paserk,
         org.paseto4j.paserk.version3.Paserk.encodeLocal(SecretKey.fromHexString(vector.key)));
@@ -59,7 +57,9 @@ class PaserkV3VectorTest {
     WrappingKey wrappingKey = WrappingKey.fromHexString(LOCAL_KEY);
     String pie =
         "k3.local-wrap.pie.cLJLT84tUuU-ZLPqKWfhlDw4c2Fhk896z97sK2eM2-HYB3dk_NrHsSS340sJPsBsb7VeFpDBQMzzqRXr4Oylrpzmg-NZC9FVqgaWm1gtEikm-1yvlGRYwstUFLvUF30NrBE3GxYzI63DqJPqfmHSmQ";
-    assertEquals(SecretKey.fromBytes(new byte[32]), org.paseto4j.paserk.version3.Paserk.unwrapLocal(pie, wrappingKey));
+    assertEquals(
+        SecretKey.fromBytes(new byte[32]),
+        org.paseto4j.paserk.version3.Paserk.unwrapLocal(pie, wrappingKey));
     String password =
         "k3.local-pw.meWTPJohkeLsaKvlgigDksM935uSCUO3jvjEEHAK28QAAAPoNoLFUMJwo8QHOp5bJpbNzk-ZD_Q6jPtk0XhX4ctVhZnJ3ydru5AuXObwRudmG_RNK3PsJ7kpLSw15Vncc5vmGIkae4DKmBmPI1h3PmOxMGX_hj9DNfu1MIEEm9ukhKQq";
     assertEquals(
@@ -80,11 +80,14 @@ class PaserkV3VectorTest {
     assertEquals(
         SecretKey.fromBytes(new byte[32]),
         org.paseto4j.paserk.version3.Paserk.unseal(seal, secret));
-    String wrapped = org.paseto4j.paserk.version3.Paserk.wrapSecret(secretKey(secret), WrappingKey.fromHexString(LOCAL_KEY));
+    String wrapped =
+        org.paseto4j.paserk.version3.Paserk.wrapSecret(
+            secretKey(secret), WrappingKey.fromHexString(LOCAL_KEY));
     assertArrayEquals(
         KeyEncoding.encodeV3Secret(secretKey(secret)),
         KeyEncoding.encodeV3Secret(
-            org.paseto4j.paserk.version3.Paserk.unwrapSecret(wrapped, WrappingKey.fromHexString(LOCAL_KEY))));
+            org.paseto4j.paserk.version3.Paserk.unwrapSecret(
+                wrapped, WrappingKey.fromHexString(LOCAL_KEY))));
   }
 
   private static ECPrivateKey secretKey(SealingSecretKey key) {

@@ -8,7 +8,6 @@ import java.security.SecureRandom;
 import java.util.Objects;
 import org.paseto4j.commons.Version;
 import org.paseto4j.paserk.PaserkException;
-import org.paseto4j.paserk.PaserkVersion;
 import org.paseto4j.paserk.WrappingKey;
 import org.paseto4j.paserk.operations.WrapInterface;
 
