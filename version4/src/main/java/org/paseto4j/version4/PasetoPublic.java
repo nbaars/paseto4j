@@ -14,7 +14,9 @@ import java.security.SignatureException;
 import java.security.interfaces.EdECPrivateKey;
 import java.security.interfaces.EdECPublicKey;
 import java.util.Arrays;
-import org.paseto4j.commons.*;
+import org.paseto4j.commons.PreAuthenticationEncoder;
+import org.paseto4j.commons.Token;
+import org.paseto4j.commons.TokenOut;
 
 public class PasetoPublic {
   private PasetoPublic() {}
